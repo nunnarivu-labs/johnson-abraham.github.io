@@ -1,22 +1,26 @@
 import profilePhoto from '../../assets/profile-photo.jpg';
 
 export const About = () => (
-  <section id="about" className="relative overflow-hidden py-16 md:py-24">
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(245,158,11,0.12),transparent_28%),linear-gradient(135deg,#0b1020_0%,#070912_55%,#10131d_100%)]"></div>
-    <div className="container mx-auto px-6 relative z-10">
-      <div className="grid gap-12 md:grid-cols-5 md:items-center">
-        <div className="md:col-span-1 animate-on-scroll">
-          <img
-            src={profilePhoto}
-            alt="Johnson Abraham"
-            className="aspect-square w-full rounded-2xl object-cover shadow-2xl shadow-black/40 ring-1 ring-white/15 transition-all duration-300 hover:ring-cyan-300/40 md:col-span-2"
-          />
+  <section
+    id="about"
+    className="border-y border-rule bg-canvas-alt py-20 md:py-28"
+  >
+    <div className="mx-auto max-w-6xl px-6">
+      <div className="grid gap-12 md:grid-cols-12 md:items-start lg:gap-16">
+        <div className="animate-on-scroll mx-auto w-full max-w-sm md:sticky md:top-28 md:col-span-5 md:mx-0 md:max-w-none lg:col-span-4">
+          <div className="overflow-hidden rounded-2xl border border-rule bg-surface p-2.5">
+            <img
+              src={profilePhoto}
+              alt="Johnson Abraham"
+              className="aspect-[4/5] w-full rounded-xl object-cover object-top"
+            />
+          </div>
         </div>
-        <div className="animate-on-scroll md:col-span-4">
+        <div className="animate-on-scroll md:col-span-7 lg:col-span-7 lg:col-start-6">
           <p className="section-kicker">Profile</p>
-          <h2 className="section-title mb-6">Engineering Approach</h2>
-          <div className="max-w-3xl space-y-4 text-lg text-slate-400">
-            <p>
+          <h2 className="section-title mb-8">Engineering Approach</h2>
+          <div className="max-w-2xl space-y-6 text-base leading-relaxed text-ink-secondary md:text-lg">
+            <p className="text-lg font-medium leading-relaxed text-ink md:text-xl">
               I build software that is fast, scalable, and enjoyable to use. As
               a Staff Software Engineer, my strongest focus is frontend
               engineering: shaping responsive interfaces, designing maintainable

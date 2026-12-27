@@ -1,184 +1,119 @@
 @import 'tailwindcss';
 
-/* ==================== Shared Surface ==================== */
-.section-shell {
-  @apply relative overflow-hidden;
+@theme {
+  --font-sans:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  --color-canvas: #0a0a0b;
+  --color-canvas-alt: #0e0e11;
+  --color-surface: #121216;
+  --color-surface-hover: #17171c;
+  --color-rule: #222228;
+  --color-rule-strong: #34343e;
+  --color-ink: #f4f4f6;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #71717a;
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
 }
 
-.section-shell::before {
-  content: '';
-  @apply pointer-events-none absolute inset-0 opacity-70;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 18%,
-    black 82%,
-    transparent
-  );
-}
-
-.section-shell > * {
-  @apply relative z-10;
-}
-
+/* ==================== Shared Typography & Layout ==================== */
 .section-kicker {
-  @apply mb-4 inline-flex items-center text-sm font-bold uppercase tracking-[0.18em] text-cyan-200;
+  @apply mb-4 inline-flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent;
+}
+
+.section-kicker::before {
+  content: '';
+  @apply inline-block h-px w-6 bg-accent/65;
+}
+
+.section-kicker-centered {
+  @apply mb-4 inline-flex items-center justify-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent;
+}
+
+.section-kicker-centered::before,
+.section-kicker-centered::after {
+  content: '';
+  @apply inline-block h-px w-6 bg-accent/55;
 }
 
 .section-title {
-  @apply max-w-3xl text-4xl font-black leading-tight tracking-tight text-white md:text-5xl;
+  @apply max-w-3xl text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-ink md:text-5xl;
 }
 
 .section-copy {
-  @apply mt-4 max-w-2xl text-lg text-slate-400;
+  @apply mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary md:text-lg;
 }
 
+/* ==================== Buttons ==================== */
 .primary-button {
-  @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-7 py-3 font-bold text-white shadow-lg shadow-black/10 transition-all hover:scale-[1.02] hover:border-cyan-200/60 hover:bg-cyan-200/10;
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold tracking-wide text-canvas transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 }
 
 .secondary-button {
-  @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-7 py-3 font-bold text-white transition-all hover:scale-[1.02] hover:border-cyan-200/60 hover:bg-cyan-200/10;
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-rule-strong bg-surface px-7 py-3.5 text-sm font-semibold tracking-wide text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 }
 
-/* ==================== Tech Tags ==================== */
+/* ==================== Tech & Skill Tags ==================== */
 .tech-tag {
-  @apply inline-block rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-300 transition-all duration-200 hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100;
+  @apply inline-flex items-center rounded-full border border-rule bg-canvas px-3 py-1 font-mono text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/35 hover:bg-accent/12 hover:text-accent;
+}
+
+.skill-tag {
+  @apply inline-flex items-center rounded-full border border-rule bg-surface px-3.5 py-1.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent/35 hover:bg-accent/12 hover:text-accent;
 }
 
 /* ==================== Project Cards ==================== */
 .project-card {
-  @apply relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] shadow-2xl shadow-black/20 transition-all duration-300 hover:scale-[1.01] hover:border-cyan-300/30 hover:bg-white/[0.065] hover:shadow-cyan-950/40;
+  @apply relative flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-rule-strong hover:bg-surface-hover;
 }
 
-.project-card-shine {
-  @apply pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-cyan-200/70 to-transparent;
-}
-
-.project-button {
-  @apply inline-flex items-center gap-2 font-semibold text-slate-300 transition-all duration-200 hover:gap-3 hover:text-cyan-200;
-}
-
-/* ==================== Skill Cards ==================== */
-.skill-card {
-  @apply bg-slate-800/50 p-8 rounded-lg flex flex-col items-center;
-}
-
-.skill-card-enhanced {
-  @apply flex flex-col rounded-2xl border border-white/10 bg-white/[0.045] p-8 shadow-2xl shadow-black/20 transition-all duration-300 hover:scale-[1.01] hover:border-amber-200/30 hover:bg-white/[0.065];
-}
-
-.skill-icon-wrapper {
-  @apply mb-5 w-fit rounded-xl bg-cyan-300/10 p-3 text-cyan-200 transition-all duration-300;
-}
-
-.skill-card-enhanced:hover .skill-icon-wrapper {
-  @apply scale-110 bg-amber-200/15;
-}
-
-/* ==================== Social Links ==================== */
-.social-link {
-  @apply text-slate-400 transition-colors hover:text-cyan-200;
-}
-
-.social-link svg {
-  @apply h-6 w-6;
-}
-
-.social-link-enhanced {
-  @apply rounded-full border border-white/10 bg-white/[0.04] p-3 text-slate-400 transition-all duration-300 hover:scale-110 hover:border-cyan-200/40 hover:bg-cyan-200/10 hover:text-cyan-100;
-}
-
-.social-link-enhanced svg {
-  @apply h-6 w-6;
-}
-
-/* ==================== Experience Timeline ==================== */
-.experience-item {
-  @apply relative pl-8 border-l border-slate-700;
-}
-.experience-dot {
-  @apply absolute -left-1.5 top-1 h-3 w-3 rounded-full bg-sky-500;
-}
-.experience-content {
-  @apply ml-4;
-}
-
-.experience-item-enhanced {
-  @apply relative border-l border-white/10 pl-8 transition-all duration-300 hover:border-cyan-200/50;
-}
-
-.experience-dot-enhanced {
-  @apply absolute -left-2 top-1 h-4 w-4 rounded-full bg-cyan-300 ring-4 ring-cyan-300/15 transition-all duration-300;
-}
-
-.experience-item-enhanced:hover .experience-dot-enhanced {
-  @apply scale-110 ring-cyan-300/30;
-}
-
-.experience-content {
-  @apply rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 transition-all duration-300;
-}
-
-.experience-item-enhanced:hover .experience-content {
-  @apply border-cyan-300/30 bg-white/[0.06] shadow-cyan-950/40;
-}
-
-.experience-content ul {
-  @apply pl-1;
-}
-
-/* ==================== Nav Link ==================== */
-.nav-link {
-  @apply relative;
-}
-
-.nav-link::after {
+.project-card::before {
   content: '';
-  @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-cyan-300 transition-all duration-300;
+  @apply pointer-events-none absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-accent/40 to-transparent opacity-0 transition-opacity duration-300;
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
-  @apply w-full;
+.project-card:hover::before {
+  @apply opacity-100;
 }
 
-/* ==================== Section Pattern ==================== */
-.section-pattern {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(148, 163, 184, 0.05) 1px,
-    transparent 0
-  );
-  background-size: 40px 40px;
+/* ==================== Icon & Social Buttons ==================== */
+.icon-action-button {
+  @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rule bg-canvas text-ink-secondary transition-all duration-200 hover:border-accent/40 hover:bg-accent/12 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+.social-link-architectural {
+  @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-rule-strong bg-surface text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/45 hover:bg-accent/12 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+.social-link-architectural svg {
+  @apply h-5 w-5;
 }
 
 /* ==================== Scroll to Top ==================== */
 .scroll-to-top {
-  @apply invisible fixed bottom-8 right-8 z-50 rounded-full bg-cyan-300 p-3 text-[#070912] opacity-0 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:scale-110 hover:bg-white;
+  @apply invisible fixed right-6 bottom-6 z-50 rounded-full border border-rule-strong bg-surface p-3 text-ink opacity-0 shadow-lg shadow-black/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-canvas md:right-8 md:bottom-8;
 }
 
 .scroll-to-top.visible {
-  @apply opacity-100 visible;
+  @apply visible opacity-100;
 }
 
 /* ==================== Hero Animations ==================== */
 .hero-fade-in {
-  animation: heroFadeIn 0.8s ease-out forwards;
+  animation: heroFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
 }
 
 .hero-delay-1 {
-  animation-delay: 0.2s;
+  animation-delay: 0.14s;
 }
 
 .hero-delay-2 {
-  animation-delay: 0.4s;
+  animation-delay: 0.28s;
 }
 
 @keyframes heroFadeIn {
@@ -191,10 +126,10 @@
 /* ==================== Scroll Animations ==================== */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(20px);
   transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-on-scroll.animate-in {
@@ -207,18 +142,29 @@
   transition-delay: 0s;
 }
 .grid .animate-on-scroll:nth-child(2) {
-  transition-delay: 0.1s;
+  transition-delay: 0.08s;
 }
 .grid .animate-on-scroll:nth-child(3) {
-  transition-delay: 0.2s;
+  transition-delay: 0.16s;
 }
 
-/* ==================== Smooth Scroll ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-in,
+  .animate-on-scroll {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==================== Smooth Scroll & Selection ==================== */
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
 }
 
-/* ==================== Selection ==================== */
 ::selection {
-  @apply bg-cyan-300/30 text-white;
+  @apply bg-accent/25 text-ink;
 }

@@ -8,34 +8,46 @@ interface ExperienceItem {
   content: ReactNode;
 }
 
+const bulletItemClass =
+  'relative pl-5 before:absolute before:left-0 before:top-[0.68em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent/85';
+
 const AnthologyContent = () => (
   <>
-    <p className="text-slate-400 mb-4">
+    <p className="mb-5 leading-relaxed text-ink-secondary">
       As a Staff Engineer and Tech Lead, my role was to tackle the company's
       most complex technical challenges, lead project delivery, and elevate the
       engineering standards of the India-based teams. I focused on architecting
       for performance, driving technical strategy, and mentoring the next
       generation of engineers.
     </p>
-    <ul className="list-disc list-inside space-y-2 text-slate-400">
-      <li>
-        <strong>Architected a novel sparse-loading data strategy</strong> that
-        solved a critical customer issue by cutting load time from over 10
+    <ul className="space-y-3 leading-relaxed text-ink-secondary">
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Architected a novel sparse-loading data strategy
+        </strong>{' '}
+        that solved a critical customer issue by cutting load time from over 10
         minutes to under 2 seconds, a pattern that was later adopted across the
         application.
       </li>
-      <li>
-        <strong>Led the strategic adoption of AI</strong>, designing and
-        prototyping an automated translation pipeline to replace a costly
-        third-party vendor and significantly reduce engineering overhead.
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Led the strategic adoption of AI
+        </strong>
+        , designing and prototyping an automated translation pipeline to replace
+        a costly third-party vendor and significantly reduce engineering
+        overhead.
       </li>
-      <li>
-        <strong>Served as a key technical advisor and top code reviewer</strong>
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Served as a key technical advisor and top code reviewer
+        </strong>
         &nbsp;for the India engineering organization, mentoring teams on
         performance, UX, and architectural best practices.
       </li>
-      <li>
-        <strong>Consistently shipped high-priority features on schedule</strong>
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Consistently shipped high-priority features on schedule
+        </strong>
         , taking full ownership of the project lifecycle from technical planning
         and estimation to final delivery.
       </li>
@@ -44,41 +56,47 @@ const AnthologyContent = () => (
 );
 
 const DevRevContent = () => (
-  <>
-    <p className="text-slate-400 mb-4">
-      Joined DevRev on the DevExt team as a Member of Technical Staff.
-    </p>
-  </>
+  <p className="leading-relaxed text-ink-secondary">
+    Joined DevRev on the DevExt team as a Member of Technical Staff.
+  </p>
 );
 
 const FullCreativeContent = () => (
   <>
-    <p className="text-slate-400 mb-4">
+    <p className="mb-5 leading-relaxed text-ink-secondary">
       Joining as a Software Engineer, I quickly grew to take on significant
       architectural challenges. My focus was on modernizing the backend,
       improving team processes, and driving the adoption of new technologies to
       increase efficiency and code quality. This role is where I built the
       foundation for my career as a technical leader.
     </p>
-    <ul className="list-disc list-inside space-y-2 text-slate-400">
-      <li>
-        <strong>Reduced time-to-market for new brands by over 95%</strong> (from
-        2 weeks to less than a day) by re-architecting the backend with a
+    <ul className="space-y-3 leading-relaxed text-ink-secondary">
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Reduced time-to-market for new brands by over 95%
+        </strong>{' '}
+        (from 2 weeks to less than a day) by re-architecting the backend with a
         scalable, configuration-driven design.
       </li>
-      <li>
-        <strong>Built a zero-boilerplate caching layer with Spring AOP</strong>
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Built a zero-boilerplate caching layer with Spring AOP
+        </strong>
         &nbsp;that automated caching for all GET APIs, saving countless hours of
         redundant work for the development team.
       </li>
-      <li>
-        <strong>Led the company-wide push for better unit testing</strong>,
-        establishing new standards and running workshops that created a culture
-        of quality and significantly reduced bugs in production.
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Led the company-wide push for better unit testing
+        </strong>
+        , establishing new standards and running workshops that created a
+        culture of quality and significantly reduced bugs in production.
       </li>
-      <li>
-        <strong>Pioneered the adoption of modern Java 8 features</strong> and
-        championed the team's transition to React, quickly mastering the new
+      <li className={bulletItemClass}>
+        <strong className="font-semibold text-ink">
+          Pioneered the adoption of modern Java 8 features
+        </strong>{' '}
+        and championed the team's transition to React, quickly mastering the new
         stack to deliver a production-ready feature in under two weeks.
       </li>
     </ul>
@@ -109,32 +127,39 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-const ExperienceCard = ({
+const ExperienceEntry = ({
   duration,
   designation,
   company,
   location,
   content,
 }: ExperienceItem) => (
-  <div className="experience-item-enhanced animate-on-scroll">
-    <div className="experience-dot-enhanced"></div>
-    <div className="experience-content">
-      <p className="text-sm text-sky-400">{duration}</p>
-      <h3 className="text-xl font-bold text-white">{designation}</h3>
-      <p className="text-slate-400 mb-4">
-        <span className="font-semibold text-white">{company}</span>
-        <span className="text-slate-400"> — {location}</span>
+  <article className="animate-on-scroll grid gap-4 border-b border-rule py-10 md:grid-cols-12 md:gap-8 md:py-12">
+    <div className="md:col-span-4">
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+        {duration}
       </p>
+      <p className="mt-2.5 text-base">
+        <span className="font-semibold text-ink">{company}</span>
+        <span className="text-ink-muted"> — {location}</span>
+      </p>
+    </div>
+    <div className="md:col-span-8">
+      <h3 className="mb-4 text-2xl font-bold tracking-[-0.025em] text-ink md:text-3xl">
+        {designation}
+      </h3>
       {content}
     </div>
-  </div>
+  </article>
 );
 
 export const Experience = () => (
-  <section id="experience" className="relative overflow-hidden py-20 md:py-32">
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(20,184,166,0.12),transparent_30%),linear-gradient(225deg,#0b1020_0%,#070912_58%,#10131d_100%)]"></div>
-    <div className="container mx-auto px-6 max-w-3xl relative z-10">
-      <div className="mb-16 animate-on-scroll">
+  <section
+    id="experience"
+    className="border-t border-rule bg-canvas-alt py-20 md:py-28"
+  >
+    <div className="mx-auto max-w-6xl px-6">
+      <div className="animate-on-scroll mb-14 max-w-3xl">
         <p className="section-kicker">Career</p>
         <h2 className="section-title">Professional Experience</h2>
         <p className="section-copy">
@@ -142,9 +167,9 @@ export const Experience = () => (
           enterprise-level software.
         </p>
       </div>
-      <div className="space-y-12">
+      <div className="border-t border-rule">
         {experiences.map((experience) => (
-          <ExperienceCard key={experience.company} {...experience} />
+          <ExperienceEntry key={experience.company} {...experience} />
         ))}
       </div>
     </div>

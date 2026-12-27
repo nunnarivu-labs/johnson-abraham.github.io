@@ -19,9 +19,9 @@ describe('Header', () => {
       />,
     );
 
-    expect(screen.getByRole('banner')).toHaveClass('bg-[#070912]/85');
+    expect(screen.getByRole('banner')).toHaveClass('bg-canvas/85');
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveClass(
-      'bg-white',
+      'bg-ink',
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Toggle menu' }));
@@ -40,7 +40,7 @@ describe('MobileMenu', () => {
       'opacity-100',
     );
     expect(screen.getByRole('link', { name: 'Skills' })).toHaveClass(
-      'bg-white',
+      'bg-ink',
     );
 
     fireEvent.click(screen.getByRole('link', { name: 'About' }));

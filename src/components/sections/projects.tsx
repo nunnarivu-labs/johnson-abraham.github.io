@@ -66,6 +66,10 @@ const projects: Project[] = [
   },
 ];
 
+interface ProjectCardProps extends Project {
+  featured?: boolean;
+}
+
 const ProjectCard = ({
   logo,
   logoAlt,
@@ -73,18 +77,66 @@ const ProjectCard = ({
   description,
   tags,
   githubUrl,
-}: Project) => {
+  featured = false,
+}: ProjectCardProps) => {
   const [name, subtitle] = title.split(': ');
 
+  if (featured) {
+    return (
+      <article className="project-card animate-on-scroll md:col-span-2">
+        <div className="p-8 md:p-10">
+          <div className="mb-8 flex items-start justify-between gap-4">
+            <img
+              src={logo}
+              alt={logoAlt}
+              className="h-14 w-14 rounded-xl border border-rule-strong object-cover"
+              loading="lazy"
+            />
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${title} on GitHub`}
+              className="icon-action-button"
+            >
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+          <div className="grid gap-6 md:grid-cols-12 md:items-start md:gap-10">
+            <div className="md:col-span-5">
+              <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                {name}
+              </p>
+              <h3 className="text-2xl font-bold leading-tight tracking-[-0.025em] text-ink md:text-4xl">
+                {subtitle ?? title}
+              </h3>
+            </div>
+            <div className="md:col-span-7">
+              <p className="text-base leading-relaxed text-ink-secondary md:text-lg">
+                {description}
+              </p>
+              <div className="mt-7 flex flex-wrap gap-2 border-t border-rule pt-6">
+                {tags.map((tag) => (
+                  <span key={tag} className="tech-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <div className="project-card animate-on-scroll">
-      <div className="project-card-shine"></div>
-      <div className="grow p-7">
-        <div className="mb-6 flex items-start justify-between gap-4">
+    <article className="project-card animate-on-scroll">
+      <div className="flex grow flex-col p-8">
+        <div className="mb-7 flex items-start justify-between gap-4">
           <img
             src={logo}
             alt={logoAlt}
-            className="h-14 w-14 rounded-xl"
+            className="h-14 w-14 rounded-xl border border-rule-strong object-cover"
             loading="lazy"
           />
           <a
@@ -92,19 +144,21 @@ const ProjectCard = ({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${title} on GitHub`}
-            className="rounded-md p-2 text-cyan-200/70 transition-colors hover:bg-cyan-200/10 hover:text-cyan-100"
+            className="icon-action-button"
           >
-            <ArrowUpRight className="h-5 w-5" />
+            <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-amber-200/80">
+        <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
           {name}
         </p>
-        <h3 className="mb-4 text-2xl font-bold leading-tight text-white">
+        <h3 className="mb-3 text-2xl font-bold leading-snug tracking-[-0.025em] text-ink">
           {subtitle ?? title}
         </h3>
-        <p className="mb-6 text-slate-400">{description}</p>
-        <div className="flex flex-wrap gap-2">
+        <p className="mb-8 text-base leading-relaxed text-ink-secondary">
+          {description}
+        </p>
+        <div className="mt-auto flex flex-wrap gap-2 border-t border-rule pt-6">
           {tags.map((tag) => (
             <span key={tag} className="tech-tag">
               {tag}
@@ -112,14 +166,14 @@ const ProjectCard = ({
           ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
 export const Projects = () => (
-  <section id="projects" className="section-shell bg-[#070912] py-20 md:py-32">
-    <div className="container mx-auto px-6">
-      <div className="mb-16 max-w-3xl animate-on-scroll">
+  <section id="projects" className="bg-canvas py-20 md:py-28">
+    <div className="mx-auto max-w-6xl px-6">
+      <div className="animate-on-scroll mb-14 max-w-3xl">
         <p className="section-kicker">Selected builds</p>
         <h2 className="section-title">Featured Projects</h2>
         <p className="section-copy">
@@ -127,9 +181,13 @@ export const Projects = () => (
           building full-stack applications from concept to deployment.
         </p>
       </div>
-      <div className="grid gap-6 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.title} {...project} />
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            {...project}
+            featured={index === 0}
+          />
         ))}
       </div>
     </div>
