@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useScrollState } from './hooks/use-scroll-state.ts';
 import { useActiveSection } from './hooks/use-active-section.ts';
 import { useScrollAnimation } from './hooks/use-scroll-animation.ts';
+import { useTheme } from './hooks/use-theme.ts';
 
 import { Header } from './components/header.tsx';
 import { MobileMenu } from './components/mobile-menu.tsx';
@@ -17,17 +18,20 @@ import { ScrollToTop } from './components/scroll-to-top.tsx';
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrolled, showScrollTop } = useScrollState();
+  const { theme, toggleTheme } = useTheme();
 
   const activeSection = useActiveSection();
 
   useScrollAnimation();
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-canvas font-sans leading-relaxed text-ink-secondary antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-canvas font-sans leading-relaxed text-ink-secondary antialiased transition-colors duration-200">
       <Header
         scrolled={scrolled}
         mobileMenuOpen={mobileMenuOpen}
         activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onMobileMenuOpen={setMobileMenuOpen}
       />
       <MobileMenu

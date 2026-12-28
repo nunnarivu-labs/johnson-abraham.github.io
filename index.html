@@ -10,6 +10,21 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: light)')
+          .matches
+          ? 'light'
+          : 'dark';
+        document.documentElement.dataset.theme =
+          savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : systemTheme;
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
     <title>Johnson Abraham</title>
     <meta
       name="description"

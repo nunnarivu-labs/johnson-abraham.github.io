@@ -5,7 +5,7 @@ export const Intro = () => (
   <section className="relative overflow-hidden border-b border-rule bg-canvas pt-36 pb-20 md:pt-48 md:pb-28">
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_80%_10%,rgba(245,158,11,0.08),transparent_65%)]"
+      className="hero-glow pointer-events-none absolute inset-0"
     />
     <div className="relative z-10 mx-auto max-w-6xl px-6">
       <div className="max-w-4xl">

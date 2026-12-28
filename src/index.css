@@ -19,7 +19,36 @@
   --color-accent-hover: #fbbf24;
 }
 
+:root {
+  color-scheme: dark;
+  --hero-glow-color: rgba(245, 158, 11, 0.08);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-canvas: #fafafa;
+  --color-canvas-alt: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-hover: #ffffff;
+  --color-rule: #e4e4e7;
+  --color-rule-strong: #d4d4d8;
+  --color-ink: #09090b;
+  --color-ink-secondary: #52525b;
+  --color-ink-muted: #71717a;
+  --color-accent: #b45309;
+  --color-accent-hover: #92400e;
+  --hero-glow-color: rgba(217, 119, 6, 0.08);
+}
+
 /* ==================== Shared Typography & Layout ==================== */
+.hero-glow {
+  background: radial-gradient(
+    ellipse 55% 50% at 80% 10%,
+    var(--hero-glow-color),
+    transparent 65%
+  );
+}
+
 .section-kicker {
   @apply mb-4 inline-flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent;
 }
@@ -70,6 +99,10 @@
   @apply relative flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-rule-strong hover:bg-surface-hover;
 }
 
+:root[data-theme='light'] .project-card:hover {
+  box-shadow: 0 14px 32px -20px rgba(9, 9, 11, 0.16);
+}
+
 .project-card::before {
   content: '';
   @apply pointer-events-none absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-accent/40 to-transparent opacity-0 transition-opacity duration-300;
@@ -84,6 +117,10 @@
   @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rule bg-canvas text-ink-secondary transition-all duration-200 hover:border-accent/40 hover:bg-accent/12 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 }
 
+.theme-toggle-button {
+  @apply inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-rule bg-surface text-ink-secondary transition-all duration-200 hover:border-accent/45 hover:bg-accent/12 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
 .social-link-architectural {
   @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-rule-strong bg-surface text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/45 hover:bg-accent/12 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 }
@@ -94,7 +131,7 @@
 
 /* ==================== Scroll to Top ==================== */
 .scroll-to-top {
-  @apply invisible fixed right-6 bottom-6 z-50 rounded-full border border-rule-strong bg-surface p-3 text-ink opacity-0 shadow-lg shadow-black/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-canvas md:right-8 md:bottom-8;
+  @apply invisible fixed right-6 bottom-6 z-50 rounded-full border border-rule-strong bg-surface p-3 text-ink opacity-0 shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-canvas md:right-8 md:bottom-8;
 }
 
 .scroll-to-top.visible {

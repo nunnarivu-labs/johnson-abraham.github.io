@@ -7,14 +7,17 @@ import { ScrollToTop } from '../scroll-to-top.tsx';
 import { ContactFooter } from '../contact-footer.tsx';
 
 describe('Header', () => {
-  it('highlights the active section and toggles the mobile menu', () => {
+  it('highlights the active section, toggles theme, and toggles the mobile menu', () => {
     const onMobileMenuOpen = vi.fn();
+    const onToggleTheme = vi.fn();
 
     render(
       <Header
         scrolled={true}
         mobileMenuOpen={false}
         activeSection="projects"
+        theme="dark"
+        onToggleTheme={onToggleTheme}
         onMobileMenuOpen={onMobileMenuOpen}
       />,
     );
@@ -24,9 +27,31 @@ describe('Header', () => {
       'bg-ink',
     );
 
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Switch to light mode' }),
+    );
+    expect(onToggleTheme).toHaveBeenCalledTimes(1);
+
     fireEvent.click(screen.getByRole('button', { name: 'Toggle menu' }));
 
     expect(onMobileMenuOpen).toHaveBeenCalledWith(true);
+  });
+
+  it('shows switch to dark mode label when theme is light', () => {
+    render(
+      <Header
+        scrolled={false}
+        mobileMenuOpen={false}
+        activeSection=""
+        theme="light"
+        onToggleTheme={vi.fn()}
+        onMobileMenuOpen={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Switch to dark mode' }),
+    ).toBeInTheDocument();
   });
 });
 

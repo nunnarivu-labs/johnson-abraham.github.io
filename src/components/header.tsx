@@ -1,10 +1,13 @@
 import { navLinks } from '../utils.ts';
-import { Menu, X } from 'lucide-react';
+import { type Theme } from '../hooks/use-theme.ts';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 
 interface HeaderProps {
   scrolled: boolean;
   mobileMenuOpen: boolean;
   activeSection: string;
+  theme: Theme;
+  onToggleTheme: () => void;
   onMobileMenuOpen: (isOpen: boolean) => void;
 }
 
@@ -12,6 +15,8 @@ export const Header = ({
   scrolled,
   mobileMenuOpen,
   activeSection,
+  theme,
+  onToggleTheme,
   onMobileMenuOpen,
 }: HeaderProps) => (
   <header
@@ -30,32 +35,52 @@ export const Header = ({
           Johnson Abraham
         </span>
       </a>
-      <nav className="hidden items-center gap-1 rounded-full border border-rule bg-surface/90 p-1 text-sm backdrop-blur-sm md:flex">
-        {navLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className={`rounded-full px-4 py-1.5 font-medium transition-colors duration-200 ${
-              activeSection === link.href.slice(1)
-                ? 'bg-ink text-canvas'
-                : 'text-ink-secondary hover:bg-surface-hover hover:text-ink'
-            }`}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-      <button
-        className="rounded-full border border-rule-strong bg-surface p-2 text-ink transition-colors hover:border-ink md:hidden"
-        onClick={() => onMobileMenuOpen(!mobileMenuOpen)}
-        aria-label="Toggle menu"
-      >
-        {mobileMenuOpen ? (
-          <X className="h-5 w-5" />
-        ) : (
-          <Menu className="h-5 w-5" />
-        )}
-      </button>
+      <div className="flex items-center gap-2.5 md:gap-3">
+        <nav className="hidden items-center gap-1 rounded-full border border-rule bg-surface/90 p-1 text-sm backdrop-blur-sm md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className={`rounded-full px-4 py-1.5 font-medium transition-colors duration-200 ${
+                activeSection === link.href.slice(1)
+                  ? 'bg-ink text-canvas'
+                  : 'text-ink-secondary hover:bg-surface-hover hover:text-ink'
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="theme-toggle-button"
+          onClick={onToggleTheme}
+          aria-label={
+            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+          }
+          title={
+            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+          }
+        >
+          {theme === 'dark' ? (
+            <Sun className="h-4 w-4" />
+          ) : (
+            <Moon className="h-4 w-4" />
+          )}
+        </button>
+        <button
+          type="button"
+          className="rounded-full border border-rule-strong bg-surface p-2 text-ink transition-colors hover:border-ink md:hidden"
+          onClick={() => onMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
+        </button>
+      </div>
     </div>
   </header>
 );

@@ -12,6 +12,11 @@ const activeSectionState = {
   value: 'projects',
 };
 
+const themeState = {
+  theme: 'dark' as 'dark' | 'light',
+  toggleTheme: vi.fn(),
+};
+
 const useScrollAnimationMock = vi.fn();
 
 vi.mock('../hooks/use-scroll-state.ts', () => ({
@@ -26,21 +31,31 @@ vi.mock('../hooks/use-scroll-animation.ts', () => ({
   useScrollAnimation: () => useScrollAnimationMock(),
 }));
 
+vi.mock('../hooks/use-theme.ts', () => ({
+  useTheme: () => themeState,
+}));
+
 vi.mock('../components/header.tsx', () => ({
   Header: ({
     scrolled,
     activeSection,
+    theme,
+    onToggleTheme,
     onMobileMenuOpen,
   }: {
     scrolled: boolean;
     activeSection: string;
+    theme: 'dark' | 'light';
+    onToggleTheme: () => void;
     onMobileMenuOpen: (isOpen: boolean) => void;
   }) => (
     <div
       data-testid="header"
       data-scrolled={String(scrolled)}
       data-active-section={activeSection}
+      data-theme={theme}
     >
+      <button onClick={onToggleTheme}>toggle theme</button>
       <button onClick={() => onMobileMenuOpen(true)}>open menu</button>
     </div>
   ),
@@ -101,28 +116,46 @@ describe('App', () => {
     scrollState.scrolled = true;
     scrollState.showScrollTop = true;
     activeSectionState.value = 'skills';
+    themeState.theme = 'dark';
+    themeState.toggleTheme.mockClear();
     useScrollAnimationMock.mockClear();
   });
 
-  it('wires hook state into the layout and mobile menu flow', () => {
+  it('wires hook state into the layout, theme toggle, and mobile menu flow', () => {
     render(<App />);
 
     expect(useScrollAnimationMock).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId('header')).toHaveAttribute('data-scrolled', 'true');
+    expect(screen.getByTestId('header')).toHaveAttribute(
+      'data-scrolled',
+      'true',
+    );
     expect(screen.getByTestId('header')).toHaveAttribute(
       'data-active-section',
       'skills',
     );
+    expect(screen.getByTestId('header')).toHaveAttribute('data-theme', 'dark');
     expect(screen.getByTestId('scroll-to-top')).toHaveAttribute(
       'data-visible',
       'true',
     );
-    expect(screen.getByTestId('mobile-menu')).toHaveAttribute('data-open', 'false');
+    expect(screen.getByTestId('mobile-menu')).toHaveAttribute(
+      'data-open',
+      'false',
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'toggle theme' }));
+    expect(themeState.toggleTheme).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'open menu' }));
-    expect(screen.getByTestId('mobile-menu')).toHaveAttribute('data-open', 'true');
+    expect(screen.getByTestId('mobile-menu')).toHaveAttribute(
+      'data-open',
+      'true',
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'close menu' }));
-    expect(screen.getByTestId('mobile-menu')).toHaveAttribute('data-open', 'false');
+    expect(screen.getByTestId('mobile-menu')).toHaveAttribute(
+      'data-open',
+      'false',
+    );
   });
 });
